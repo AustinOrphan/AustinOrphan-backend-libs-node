@@ -1,0 +1,29 @@
+#!/bin/sh
+#
+# Pre-commit hook for contract linter
+# This hook runs the contract linter before each commit
+#
+# To install:
+#   cp hooks/pre-commit .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit
+#
+# Or use the setup script:
+#   node dist/setup-hooks.js
+#
+
+echo "🔍 Running contract linter..."
+
+# Run the linter
+npx contract-lint --strict
+
+# Check exit code
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "❌ Contract linter found violations."
+  echo "   Fix the violations above or use 'git commit --no-verify' to skip this check."
+  echo ""
+  exit 1
+fi
+
+echo "✅ Contract linter passed!"
+exit 0

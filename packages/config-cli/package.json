@@ -1,0 +1,36 @@
+{
+  "name": "@AustinOrphan/config-cli",
+  "version": "1.0.0",
+  "description": "CLI tool for generating type-safe configuration schemas",
+  "type": "module",
+  "bin": {
+    "config-init": "./dist/index.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "config",
+    "zod",
+    "typescript",
+    "cli",
+    "generator"
+  ],
+  "author": "Austin Orphan",
+  "license": "MIT",
+  "dependencies": {
+    "@AustinOrphan/config": "file:../config",
+    "prompts": "^2.4.2",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/prompts": "^2.4.9",
+    "typescript": "^5.7.2"
+  }
+}
